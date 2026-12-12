@@ -1,10 +1,13 @@
 """MealMate Premium Food-Tech SaaS Web Dashboard."""
 
 import math
+import os
+import secrets
+import sqlite3
 import sys
 from pathlib import Path
 
-from flask import Flask, redirect, render_template, request, url_for
+from flask import Flask, abort, redirect, render_template, request, session, url_for
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 if str(BASE_DIR) not in sys.path:
@@ -23,6 +26,30 @@ from app.restaurant import add_restaurant, delete_restaurant, list_restaurants  
 from etl.load import run_etl  # noqa: E402
 
 app = Flask(__name__, template_folder="templates", static_folder="static")
+app.secret_key = os.getenv("MEALMATE_SECRET_KEY") or secrets.token_hex(32)
+
+
+def _get_csrf_token() -> str:
+    """Return or generate a per-session CSRF token."""
+    if "csrf_token" not in session:
+        session["csrf_token"] = secrets.token_urlsafe(32)
+    return session["csrf_token"]
+
+
+@app.context_processor
+def inject_csrf_token() -> dict:
+    """Make csrf_token available in all Jinja templates."""
+    return {"csrf_token": _get_csrf_token()}
+
+
+@app.before_request
+def verify_csrf_token() -> None:
+    """Enforce CSRF token validation on all state-changing POST requests."""
+    if request.method == "POST":
+        token = session.get("csrf_token")
+        form_token = request.form.get("csrf_token")
+        if not token or not form_token or not secrets.compare_digest(token, form_token):
+            abort(403, description="Invalid or missing CSRF token.")
 
 
 def _get_counts() -> dict:
@@ -78,7 +105,10 @@ def restaurants_page():
     """Restaurants CRUD page with search and pagination."""
     init_db()
     q = request.args.get("q", "").strip().lower()
-    page = max(1, int(request.args.get("page", 1)))
+    try:
+        page = max(1, int(request.args.get("page", 1)))
+    except ValueError:
+        page = 1
     per_page = 10
 
     all_rests = list_restaurants()
@@ -190,13 +220,16 @@ def settings_page():
 @app.route("/restaurants/add", methods=["POST"])
 def create_restaurant():
     """Handle Add Restaurant form."""
-    add_restaurant(
-        request.form["name"],
-        request.form["address"],
-        request.form["cuisine"],
-        request.form["phone"],
-    )
-    return redirect(url_for("restaurants_page", msg="Restaurant added successfully!"))
+    try:
+        add_restaurant(
+            request.form["name"],
+            request.form["address"],
+            request.form["cuisine"],
+            request.form["phone"],
+        )
+        return redirect(url_for("restaurants_page", msg="Restaurant added successfully!"))
+    except (ValueError, sqlite3.IntegrityError) as exc:
+        return redirect(url_for("restaurants_page", msg=f"Error: {exc}"))
 
 
 @app.route("/restaurants/delete/<int:rid>", methods=["POST"])
@@ -209,9 +242,12 @@ def remove_restaurant(rid: int):
 @app.route("/customers/add", methods=["POST"])
 def create_customer():
     """Handle Add Customer form."""
-    cid = add_customer(request.form["name"], request.form["phone"], None, request.form["address"])
-    place_order(cid, 1, [("Chicken Biryani", 1, 260.0)])
-    return redirect(url_for("customers_page", msg=f"Customer ID {cid} added with a sample order!"))
+    try:
+        cid = add_customer(request.form["name"], request.form["phone"], None, request.form["address"])
+        place_order(cid, 1, [("Chicken Biryani", 1, 260.0)])
+        return redirect(url_for("customers_page", msg=f"Customer ID {cid} added with a sample order!"))
+    except (ValueError, sqlite3.IntegrityError) as exc:
+        return redirect(url_for("customers_page", msg=f"Error: {exc}"))
 
 
 @app.route("/etl/run", methods=["POST"])

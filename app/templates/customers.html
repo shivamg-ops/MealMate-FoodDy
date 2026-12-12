@@ -29,6 +29,7 @@
   <div class="modal">
     <h3 class="card-title">Add Customer <button class="icon-btn" onclick="closeModal('addCustModal')">&times;</button></h3>
     <form method="post" action="{{ url_for('create_customer') }}" style="display:flex;flex-direction:column;gap:10px;">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
       <input name="name" placeholder="Full Name" required />
       <input name="phone" placeholder="+9198310..." required />
       <input name="address" placeholder="Kolkata Address" required />

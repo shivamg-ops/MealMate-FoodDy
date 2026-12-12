@@ -9,9 +9,11 @@
   </div>
   <div style="display:flex;gap:10px;">
     <form method="post" action="{{ url_for('trigger_etl') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
       <button type="submit" class="btn"><i data-lucide="refresh-cw" style="width:15px;height:15px;"></i> Run ETL</button>
     </form>
     <form method="post" action="{{ url_for('trigger_payouts') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
       <button type="submit" class="btn btn-secondary"><i data-lucide="wallet" style="width:15px;height:15px;"></i> Recalculate Payouts</button>
     </form>
   </div>

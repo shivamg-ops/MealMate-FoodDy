@@ -27,6 +27,7 @@
       <td><span class="badge badge-success">{{ r.rating }} ★</span></td>
       <td>
         <form method="post" action="{{ url_for('remove_restaurant', rid=r.restaurant_id) }}" onsubmit="return confirm('Delete {{ r.name }}?');" style="margin:0;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
           <button type="submit" class="btn btn-danger">Delete</button>
         </form>
       </td>
@@ -46,6 +47,7 @@
   <div class="modal">
     <h3 class="card-title">Add New Restaurant <button class="icon-btn" onclick="closeModal('addRestModal')">&times;</button></h3>
     <form method="post" action="{{ url_for('create_restaurant') }}" style="display:flex;flex-direction:column;gap:10px;">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
       <input name="name" placeholder="Restaurant Name" required />
       <input name="address" placeholder="Kolkata Address" required />
       <input name="cuisine" placeholder="Cuisine Type" value="Bengali" required />

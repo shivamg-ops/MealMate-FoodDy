@@ -6,6 +6,7 @@ import os
 import random
 from datetime import datetime, timedelta
 from pathlib import Path
+from urllib.parse import urlparse
 
 import requests
 
@@ -95,6 +96,9 @@ def generate_synthetic_orders_csv(
 
 def fetch_kolkata_weather(output_path: Path = RAW_WEATHER_JSON) -> Path:
     """Fetch Kolkata hourly weather data from Open-Meteo API with error handling."""
+    parsed = urlparse(OPEN_METEO_URL)
+    if parsed.scheme != "https" or parsed.netloc != "api.open-meteo.com":
+        raise ValueError(f"Untrusted weather API URL: {OPEN_METEO_URL}")
     output_path.parent.mkdir(parents=True, exist_ok=True)
     params = {
         "latitude": KOLKATA_LAT,
