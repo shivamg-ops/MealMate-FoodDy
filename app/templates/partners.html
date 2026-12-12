@@ -4,12 +4,12 @@
 {% block content %}
 <div class="page-header">
   <div>
-    <h1 class="page-title">Delivery Partners &amp; OOP Payouts</h1>
-    <p class="page-sub">FullTimePartner vs PartTimePartner inheritance &amp; bonus calculation</p>
+    <h1 class="page-title">Delivery Partners &amp; Payouts</h1>
+    <p class="page-sub">Monthly earnings and on-time bonus breakdown for full-time and part-time riders</p>
   </div>
   <form method="post" action="{{ url_for('trigger_payouts') }}">
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
-    <button type="submit" class="btn"><i data-lucide="calculator" style="width:15px;height:15px;"></i> Recalculate Payouts (OOP)</button>
+    <button type="submit" class="btn"><i data-lucide="calculator" style="width:15px;height:15px;"></i> Recalculate Payouts</button>
   </form>
 </div>
 

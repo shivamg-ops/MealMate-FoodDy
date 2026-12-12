@@ -5,12 +5,12 @@
 <div class="page-header">
   <div>
     <h1 class="page-title">Operations Overview</h1>
-    <p class="page-sub">Real-time Kolkata food delivery intelligence from SQLite</p>
+    <p class="page-sub">Real-time Kolkata food delivery intelligence</p>
   </div>
   <div style="display:flex;gap:10px;">
     <form method="post" action="{{ url_for('trigger_etl') }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
-      <button type="submit" class="btn"><i data-lucide="refresh-cw" style="width:15px;height:15px;"></i> Run ETL</button>
+      <button type="submit" class="btn"><i data-lucide="refresh-cw" style="width:15px;height:15px;"></i> Sync Data</button>
     </form>
     <form method="post" action="{{ url_for('trigger_payouts') }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />

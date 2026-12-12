@@ -1,35 +1,35 @@
 {% extends "base.html" %}
-{% block title %}ETL &amp; Weather – MealMate Intelligence{% endblock %}
+{% block title %}Data Sync &amp; Weather – MealMate Intelligence{% endblock %}
 
 {% block content %}
 <div class="page-header">
   <div>
-    <h1 class="page-title">ETL Pipeline &amp; Open-Meteo Weather</h1>
-    <p class="page-sub">Idempotent Extract → Transform → Load with Kolkata weather integration</p>
+    <h1 class="page-title">Data Sync &amp; Kolkata Weather</h1>
+    <p class="page-sub">Automated order synchronization with live Kolkata weather tracking</p>
   </div>
   <form method="post" action="{{ url_for('trigger_etl') }}">
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
-    <button type="submit" class="btn"><i data-lucide="play" style="width:15px;height:15px;"></i> Run ETL Pipeline</button>
+    <button type="submit" class="btn"><i data-lucide="play" style="width:15px;height:15px;"></i> Sync Orders &amp; Weather</button>
   </form>
 </div>
 
 <div class="kpi-grid">
   <div class="kpi-card">
-    <div><div class="kpi-lbl">1. Extract</div><div class="kpi-val">CSV + API</div></div>
+    <div><div class="kpi-lbl">1. Collect</div><div class="kpi-val">Orders &amp; Weather</div></div>
     <div class="kpi-icon"><i data-lucide="download"></i></div>
   </div>
   <div class="kpi-card">
-    <div><div class="kpi-lbl">2. Transform</div><div class="kpi-val">Pandas</div></div>
+    <div><div class="kpi-lbl">2. Clean</div><div class="kpi-val">Deduplicate</div></div>
     <div class="kpi-icon"><i data-lucide="sparkles"></i></div>
   </div>
   <div class="kpi-card">
-    <div><div class="kpi-lbl">3. Load</div><div class="kpi-val">SQLite</div></div>
+    <div><div class="kpi-lbl">3. Store</div><div class="kpi-val">Central Ledger</div></div>
     <div class="kpi-icon green"><i data-lucide="database"></i></div>
   </div>
 </div>
 
 <div class="card">
-  <h3 class="card-title">Kolkata Hourly Weather (Open-Meteo API)</h3>
+  <h3 class="card-title">Kolkata Hourly Weather Forecast</h3>
   <table>
     <tr><th>Date</th><th>Hour</th><th>Temp (°C)</th><th>Precipitation (mm)</th><th>Condition</th></tr>
     {% for w in weather %}
