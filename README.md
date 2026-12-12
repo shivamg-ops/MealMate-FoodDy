@@ -59,3 +59,21 @@ cp .env.example .env
 
 ## 5. AI Usage Disclosure
 AI assistance was used for structuring boilerplate code, generating synthetic test datasets, and formatting documentation. All code, SQL queries, ETL pipelines, and test cases were executed and verified locally.
+
+## 6. Project Demo Video
+This video demonstrates the MealMate Food Delivery Management and Analytics System developed using Python, SQLite, Pandas, and SQL.
+
+- **Project:** MealMate – Food Delivery Management System
+- **Student:** Shivam Gupta (Roll Number: 29)
+- **Case Study:** 5 – Variant E (Kolkata)
+- [Watch MealMate Project Demo](videos/MealMate_Demo.mp4)
+
+### Demonstration Includes
+- Project introduction and architecture
+- SQLite database and tables
+- Python CLI application and CRUD operations
+- Full-time and part-time partner payout
+- Pandas data cleaning & Open-Meteo Weather API integration
+- Re-runnable ETL pipeline
+- SQL analytics and delivery partner ranking
+- Pytest and Flake8 verification
