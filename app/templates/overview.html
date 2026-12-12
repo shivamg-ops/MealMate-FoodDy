@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Overview – MealMate Intelligence{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Operations Overview</h1>
+    <p class="page-sub">Real-time Kolkata food delivery intelligence from SQLite</p>
+  </div>
+  <div style="display:flex;gap:10px;">
+    <form method="post" action="{{ url_for('trigger_etl') }}">
+      <button type="submit" class="btn"><i data-lucide="refresh-cw" style="width:15px;height:15px;"></i> Run ETL</button>
+    </form>
+    <form method="post" action="{{ url_for('trigger_payouts') }}">
+      <button type="submit" class="btn btn-secondary"><i data-lucide="wallet" style="width:15px;height:15px;"></i> Recalculate Payouts</button>
+    </form>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div><div class="kpi-lbl">Total Orders</div><div class="kpi-val">{{ counts.Orders }}</div></div>
+    <div class="kpi-icon"><i data-lucide="shopping-bag"></i></div>
+  </div>
+  <div class="kpi-card">
+    <div><div class="kpi-lbl">Restaurants</div><div class="kpi-val">{{ counts.Restaurant }}</div></div>
+    <div class="kpi-icon"><i data-lucide="store"></i></div>
+  </div>
+  <div class="kpi-card">
+    <div><div class="kpi-lbl">Customers</div><div class="kpi-val">{{ counts.Customer }}</div></div>
+    <div class="kpi-icon green"><i data-lucide="users"></i></div>
+  </div>
+  <div class="kpi-card">
+    <div><div class="kpi-lbl">Delivery Partners</div><div class="kpi-val">{{ counts.DeliveryPartner }}</div></div>
+    <div class="kpi-icon"><i data-lucide="bike"></i></div>
+  </div>
+  <div class="kpi-card">
+    <div><div class="kpi-lbl">Weather Records</div><div class="kpi-val">{{ counts.Weather }}</div></div>
+    <div class="kpi-icon green"><i data-lucide="cloud-sun"></i></div>
+  </div>
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <h3 class="card-title">Partner On-Time Performance (%)</h3>
+    <canvas id="partnerChart" height="170"></canvas>
+  </div>
+  <div class="card">
+    <h3 class="card-title">Top Restaurants by Revenue (INR)</h3>
+    <canvas id="restaurantChart" height="170"></canvas>
+  </div>
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <h3 class="card-title">Recent Orders <a href="{{ url_for('orders_page') }}" class="btn btn-secondary" style="padding:4px 10px;font-size:12px;">View All</a></h3>
+    <table>
+      <tr><th>ID</th><th>Customer</th><th>Restaurant</th><th>Amount</th><th>Status</th></tr>
+      {% for o in orders %}
+      <tr>
+        <td>#{{ o.order_id }}</td>
+        <td>{{ o.customer_name }}</td>
+        <td>{{ o.restaurant_name }}</td>
+        <td>₹{{ o.total_amount }}</td>
+        <td><span class="badge badge-success">{{ o.status }}</span></td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <div class="card">
+    <h3 class="card-title">Delivery Partner Leaderboard <a href="{{ url_for('partners_page') }}" class="btn btn-secondary" style="padding:4px 10px;font-size:12px;">Full Payouts</a></h3>
+    <table>
+      <tr><th>Rank</th><th>Partner</th><th>Type</th><th>On-Time %</th><th>Bonus</th></tr>
+      {% for p in ranking[:6] %}
+      <tr>
+        <td>#{{ p.performance_rank }}</td>
+        <td>{{ p.partner_name }}</td>
+        <td><span class="badge badge-accent">{{ p.partner_type }}</span></td>
+        <td>{{ p.on_time_percentage }}%</td>
+        <td>₹{{ p.earned_bonus_inr }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const partnerLabels = {{ ranking[:8] | map(attribute='partner_name') | list | tojson }};
+const partnerRates = {{ ranking[:8] | map(attribute='on_time_percentage') | list | tojson }};
+new Chart(document.getElementById('partnerChart'), {
+  type: 'bar',
+  data: {
+    labels: partnerLabels,
+    datasets: [{ label: 'On-Time %', data: partnerRates, backgroundColor: '#f97316', borderRadius: 6 }]
+  },
+  options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 100 } } }
+});
+
+const restLabels = {{ top_restaurants | map(attribute='name') | list | tojson }};
+const restRev = {{ top_restaurants | map(attribute='revenue') | list | tojson }};
+new Chart(document.getElementById('restaurantChart'), {
+  type: 'bar',
+  data: {
+    labels: restLabels,
+    datasets: [{ label: 'Revenue (INR)', data: restRev, backgroundColor: '#10b981', borderRadius: 6 }]
+  },
+  options: { responsive: true, plugins: { legend: { display: false } } }
+});
+</script>
+{% endblock %}

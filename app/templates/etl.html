@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}ETL &amp; Weather – MealMate Intelligence{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">ETL Pipeline &amp; Open-Meteo Weather</h1>
+    <p class="page-sub">Idempotent Extract → Transform → Load with Kolkata weather integration</p>
+  </div>
+  <form method="post" action="{{ url_for('trigger_etl') }}">
+    <button type="submit" class="btn"><i data-lucide="play" style="width:15px;height:15px;"></i> Run ETL Pipeline</button>
+  </form>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div><div class="kpi-lbl">1. Extract</div><div class="kpi-val">CSV + API</div></div>
+    <div class="kpi-icon"><i data-lucide="download"></i></div>
+  </div>
+  <div class="kpi-card">
+    <div><div class="kpi-lbl">2. Transform</div><div class="kpi-val">Pandas</div></div>
+    <div class="kpi-icon"><i data-lucide="sparkles"></i></div>
+  </div>
+  <div class="kpi-card">
+    <div><div class="kpi-lbl">3. Load</div><div class="kpi-val">SQLite</div></div>
+    <div class="kpi-icon green"><i data-lucide="database"></i></div>
+  </div>
+</div>
+
+<div class="card">
+  <h3 class="card-title">Kolkata Hourly Weather (Open-Meteo API)</h3>
+  <table>
+    <tr><th>Date</th><th>Hour</th><th>Temp (°C)</th><th>Precipitation (mm)</th><th>Condition</th></tr>
+    {% for w in weather %}
+    <tr>
+      <td>{{ w.weather_date }}</td>
+      <td>{{ w.weather_hour }}:00</td>
+      <td>{{ w.temperature_c }}°C</td>
+      <td>{{ w.precipitation_mm }} mm</td>
+      <td><span class="badge badge-accent">{{ w.weather_condition }}</span></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

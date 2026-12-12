@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Restaurants – MealMate Intelligence{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Restaurants Directory</h1>
+    <p class="page-sub">Manage Kolkata partner restaurants (CRUD with search &amp; pagination)</p>
+  </div>
+  <button class="btn" onclick="openModal('addRestModal')"><i data-lucide="plus" style="width:15px;height:15px;"></i> Add Restaurant</button>
+</div>
+
+<div class="card">
+  <form method="get" class="form-grid">
+    <input type="text" name="q" placeholder="Filter by name or cuisine..." value="{{ q }}" />
+    <button type="submit" class="btn btn-secondary">Search</button>
+  </form>
+  <table>
+    <tr><th>ID</th><th>Name</th><th>Cuisine</th><th>Address</th><th>Phone</th><th>Rating</th><th>Action</th></tr>
+    {% for r in restaurants %}
+    <tr>
+      <td>#{{ r.restaurant_id }}</td>
+      <td><strong>{{ r.name }}</strong></td>
+      <td><span class="badge badge-accent">{{ r.cuisine_type }}</span></td>
+      <td>{{ r.address }}</td>
+      <td>{{ r.phone }}</td>
+      <td><span class="badge badge-success">{{ r.rating }} ★</span></td>
+      <td>
+        <form method="post" action="{{ url_for('remove_restaurant', rid=r.restaurant_id) }}" onsubmit="return confirm('Delete {{ r.name }}?');" style="margin:0;">
+          <button type="submit" class="btn btn-danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7" style="text-align:center;color:var(--muted);">No restaurants found.</td></tr>
+    {% endfor %}
+  </table>
+  <div class="pagination">
+    {% if page > 1 %}<a href="?q={{ q }}&page={{ page - 1 }}" class="btn btn-secondary">Prev</a>{% endif %}
+    <span>Page {{ page }} of {{ total_pages }}</span>
+    {% if page < total_pages %}<a href="?q={{ q }}&page={{ page + 1 }}" class="btn btn-secondary">Next</a>{% endif %}
+  </div>
+</div>
+
+<div class="modal-backdrop" id="addRestModal">
+  <div class="modal">
+    <h3 class="card-title">Add New Restaurant <button class="icon-btn" onclick="closeModal('addRestModal')">&times;</button></h3>
+    <form method="post" action="{{ url_for('create_restaurant') }}" style="display:flex;flex-direction:column;gap:10px;">
+      <input name="name" placeholder="Restaurant Name" required />
+      <input name="address" placeholder="Kolkata Address" required />
+      <input name="cuisine" placeholder="Cuisine Type" value="Bengali" required />
+      <input name="phone" placeholder="+9198300..." required />
+      <button type="submit" class="btn">Save Restaurant</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

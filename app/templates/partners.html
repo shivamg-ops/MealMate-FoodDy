@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Delivery Partners – MealMate Intelligence{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Delivery Partners &amp; OOP Payouts</h1>
+    <p class="page-sub">FullTimePartner vs PartTimePartner inheritance &amp; bonus calculation</p>
+  </div>
+  <form method="post" action="{{ url_for('trigger_payouts') }}">
+    <button type="submit" class="btn"><i data-lucide="calculator" style="width:15px;height:15px;"></i> Recalculate Payouts (OOP)</button>
+  </form>
+</div>
+
+<div class="card">
+  <table>
+    <tr><th>Partner</th><th>Type</th><th>Total Deliveries</th><th>On-Time</th><th>On-Time %</th><th>Base Pay</th><th>Bonus</th><th>Total Payout</th></tr>
+    {% for p in payouts %}
+    <tr>
+      <td><strong>{{ p.name }}</strong></td>
+      <td><span class="badge badge-accent">{{ p.partner_type }}</span></td>
+      <td>{{ p.total_deliveries }}</td>
+      <td>{{ p.on_time_deliveries }}</td>
+      <td>{{ p.on_time_percentage }}%</td>
+      <td>₹{{ p.base_pay }}</td>
+      <td>₹{{ p.bonus_amount }}</td>
+      <td><strong>₹{{ p.total_payout }}</strong></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

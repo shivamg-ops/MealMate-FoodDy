@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Customers – MealMate Intelligence{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Customers</h1>
+    <p class="page-sub">Registered MealMate customers in Kolkata</p>
+  </div>
+  <button class="btn" onclick="openModal('addCustModal')"><i data-lucide="user-plus" style="width:15px;height:15px;"></i> Add Customer</button>
+</div>
+
+<div class="card">
+  <table>
+    <tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Address</th></tr>
+    {% for c in customers %}
+    <tr>
+      <td>#{{ c.customer_id }}</td>
+      <td><strong>{{ c.name }}</strong></td>
+      <td>{{ c.phone }}</td>
+      <td>{{ c.email or '—' }}</td>
+      <td>{{ c.address }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="modal-backdrop" id="addCustModal">
+  <div class="modal">
+    <h3 class="card-title">Add Customer <button class="icon-btn" onclick="closeModal('addCustModal')">&times;</button></h3>
+    <form method="post" action="{{ url_for('create_customer') }}" style="display:flex;flex-direction:column;gap:10px;">
+      <input name="name" placeholder="Full Name" required />
+      <input name="phone" placeholder="+9198310..." required />
+      <input name="address" placeholder="Kolkata Address" required />
+      <button type="submit" class="btn">Save Customer &amp; Sample Order</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

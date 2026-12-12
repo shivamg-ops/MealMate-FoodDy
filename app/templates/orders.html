@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Orders – MealMate Intelligence{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Orders</h1>
+    <p class="page-sub">Recent food delivery orders with status badges</p>
+  </div>
+</div>
+
+<div class="card">
+  <table>
+    <tr><th>Order ID</th><th>Code</th><th>Customer</th><th>Restaurant</th><th>Date</th><th>Amount</th><th>Status</th></tr>
+    {% for o in orders %}
+    <tr>
+      <td>#{{ o.order_id }}</td>
+      <td><code>{{ o.order_code or 'CLI' }}</code></td>
+      <td>{{ o.customer_name }}</td>
+      <td>{{ o.restaurant_name }}</td>
+      <td>{{ o.order_date }}</td>
+      <td>₹{{ o.total_amount }}</td>
+      <td>
+        {% if o.status == 'Delivered' %}
+          <span class="badge badge-success">{{ o.status }}</span>
+        {% elif o.status == 'Cancelled' %}
+          <span class="badge badge-danger">{{ o.status }}</span>
+        {% else %}
+          <span class="badge badge-warning">{{ o.status }}</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

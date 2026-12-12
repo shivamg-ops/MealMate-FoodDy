@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Analytics – MealMate Intelligence{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">SQL &amp; Pandas Analytics</h1>
+    <p class="page-sub">CTE + RANK() window function cross-checked with Pandas groupby &amp; merge</p>
+  </div>
+  <span class="badge badge-success">SQL == Pandas Verified</span>
+</div>
+
+<div class="card">
+  <h3 class="card-title">Delivery Partner Ranking (SQL CTE + RANK)</h3>
+  <table>
+    <tr><th>Rank</th><th>Partner</th><th>Type</th><th>Deliveries</th><th>On-Time</th><th>On-Time %</th><th>Bonus</th></tr>
+    {% for r in ranking %}
+    <tr>
+      <td><strong>#{{ r.performance_rank }}</strong></td>
+      <td>{{ r.partner_name }}</td>
+      <td><span class="badge badge-accent">{{ r.partner_type }}</span></td>
+      <td>{{ r.total_deliveries }}</td>
+      <td>{{ r.on_time_deliveries }}</td>
+      <td>{{ r.on_time_percentage }}%</td>
+      <td>₹{{ r.earned_bonus_inr }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="card">
+  <h3 class="card-title">EXPLAIN QUERY PLAN (Index Optimization)</h3>
+  <p style="font-size:13px;"><strong>Before Index:</strong> <code>{{ plan.before_index[0].detail }}</code></p>
+  <p style="font-size:13px;"><strong>After Index:</strong> <code>{{ plan.after_index[0].detail }}</code></p>
+</div>
+{% endblock %}
