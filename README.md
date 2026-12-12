@@ -71,6 +71,9 @@ This video demonstrates the MealMate Food Delivery Management and Analytics Syst
 - **Project:** MealMate – Food Delivery Management System
 - **Student:** Shivam Gupta (Roll Number: 29)
 - **Case Study:** 5 – Variant E (Kolkata)
+
+<video src="https://raw.githubusercontent.com/shivamg-ops/MealMate-FoodDy/main/videos/MealMate_Demo.mp4" controls width="100%"></video>
+
 - [Watch MealMate Project Demo](videos/MealMate_Demo.mp4)
 
 ### Demonstration Includes
