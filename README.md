@@ -47,14 +47,19 @@ cp .env.example .env
    ```bash
    python -m analysis.analytics
    ```
-4. **Launch Menu-Driven CLI Application:**
+4. **Launch Web Dashboard (Recommended for Demo):**
+   ```bash
+   python app/web.py
+   ```
+   Open in browser: `http://127.0.0.1:5050`
+5. **Launch Terminal CLI Application:**
    ```bash
    python app/main.py
    ```
-5. **Run Tests & Linter:**
+6. **Run Tests & Linter:**
    ```bash
    pytest -v
-   flake8
+   flake8 .
    ```
 
 ## 5. AI Usage Disclosure
