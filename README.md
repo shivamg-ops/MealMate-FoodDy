@@ -62,7 +62,10 @@ cp .env.example .env
    flake8 .
    ```
 
-## 5. AI Usage Disclosure
+## 5. ER Diagram
+![MealMate ER Diagram](screenshots/03_er_diagram.png)
+
+## 6. AI Usage Disclosure
 AI assistance was used for structuring boilerplate code, generating synthetic test datasets, and formatting documentation. All code, SQL queries, ETL pipelines, and test cases were executed and verified locally.
 
 ## 6. Project Demo Video
